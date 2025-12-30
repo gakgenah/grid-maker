@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>IG Grid Puzzle Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+
+<div class="app">
+
+  <header class="top">
+    <div class="logo">IG</div>
+    <div>
+      <h1>Grid Puzzle</h1>
+      <p>Creator Tool • Feed Rapi</p>
+    </div>
+  </header>
+
+  <section class="panel glass">
+
+    <div class="row">
+      <div>
+        <label>Grid</label>
+        <select id="rows">
+          <option value="3">3 × 3</option>
+          <option value="4">3 × 4</option>
+          <option value="5">3 × 5</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Preset</label>
+        <select id="preset" onchange="handlePresetChange()">
+          <option value="4:5">4:5 Feed</option>
+          <option value="1:1">1:1 Square</option>
+          <option value="9:16">9:16 Reels</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="customSize" class="row hidden">
+      <input id="customW" type="number" placeholder="Width">
+      <input id="customH" type="number" placeholder="Height">
+    </div>
+
+    <label class="upload-box">
+      📤 Upload Image
+      <input type="file" id="imageInput" accept="image/*">
+    </label>
+
+    <button class="btn ig" onclick="generate()">✨ Generate Grid</button>
+
+    <div class="actions">
+      <button class="btn dark" onclick="downloadGridZIP()">⬇ ZIP</button>
+    </div>
+
+  </section>
+
+  <section class="panel glass">
+    <div class="profile-head">
+      <div class="avatar"></div>
+      <div>
+        <strong>@username</strong>
+        <small>Digital Creator</small>
+      </div>
+    </div>
+
+    <div id="profileGrid" class="ig-grid"></div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
